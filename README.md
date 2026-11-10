@@ -21,6 +21,12 @@ Bayern home games are oversubscribed several times over. The club's CEO said in 
 
 The design follows a Bundesliga field experiment with 13,000+ season-ticket holders (ESSMA, April 2025): plain reminders had no measurable effect, a reminder plus a valuable incentive reduced no-shows, and holders who had attended 5 to 7 of the previous 13 matches responded most. Brentford's "Every Seat Counts" scheme lifted season-ticket seat use from 90% to 96% with a release deadline and account credit (Brentford FC, January 2025).
 
+## Prior work
+
+No-show prediction at FC Bayern is not new. Smart Pricer, working with Horstmann Strategie & Management Consulting, built the club a machine-learning model that predicts unused tickets per match from factors such as weekday, opponent and weather, used to time resales and optimise stadium load factor through overbooking ([Smart Pricer](https://www.smart-pricer.com/fc-bayern-munchen-counts-on-smart-pricer-to-reduce-the-no-show-rate/), around 2018/19).
+
+Seat Relay does not claim the prediction step as new. It builds on that capability and adds what the club-side approach leaves out: a fan-facing layer. Instead of overbooking around predicted empty seats, Seat Relay asks the specific holder, in their own language, with the real reason they were asked; gives the seat to a member who lost the ballot; and rewards the holder for passing it on. The model in this repo is a transparent stand-in for whatever predictor the club already runs.
+
 ## What's in this repo
 
 | Path | What it is |
