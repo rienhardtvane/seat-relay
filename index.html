@@ -3,314 +3,456 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
-<title>Seat Relay</title>
-</head>
-<body>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<title>Seat Relay · clickable concept prototype</title>
+<meta name="description" content="Seat Relay gets empty season-ticket seats to members who lost the ballot and rewards the holder who passed them on. Clickable concept prototype with a German and English switch. Independent concept, all data illustrative.">
+<meta name="author" content="Rienhardt van Eeden">
+<meta name="theme-color" content="#c4122f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seat Relay · clickable concept prototype">
+<meta property="og:description" content="Getting every empty season-ticket seat to a member who lost the ballot, and rewarding the holder who passed it on.">
+<meta property="og:url" content="https://rienhardtvane.github.io/seat-relay/">
+<meta property="og:image" content="https://rienhardtvane.github.io/seat-relay/media/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4122f'/%3E%3Cpath d='M9 10l7 6-7 6M17 10l7 6-7 6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Layout: explainer column beside a working phone prototype; four views routed by hash, plus a club-side capacity panel. */
+/* Fonts are served from this repository, so the page makes no third-party requests. */
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:normal;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+
+/* Layout: intro, a working phone prototype and the explainer. On wide screens the
+   prototype sits beside the text; on phones it comes straight after the intro. */
 :root{
-  --bg:#f3f1ef; --surface:#ffffff; --ink:#1b1517; --muted:#6b5f63; --line:#e2dbdc;
-  --accent:#c4122f; --accent-ink:#ffffff; --accent-soft:#fbe7ea;
-  --ok:#1f7a4d; --ok-soft:#e3f3ea; --warn:#a66300; --warn-soft:#fbefd9;
-  --phone:#141012; --phone-screen:#faf8f7;
+  --bg:#f3f1ef; --surface:#ffffff; --ink:#1b1517; --muted:#62575b; --line:#e2dbdc;
+  --accent:#c4122f; --accent-fill:#c4122f; --on-accent:#ffffff; --accent-soft:#fbe7ea;
+  --ok:#1b6b43; --ok-soft:#e3f3ea; --warn:#855000; --warn-soft:#fbefd9;
+  --phone:#141012; --phone-screen:#faf8f7; --bar-today:#8f8388;
   --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141113; --surface:#1e191b; --ink:#f2ecee; --muted:#a8999e; --line:#352c30;
-  --accent:#ef3b55; --accent-ink:#ffffff; --accent-soft:#3a1a21;
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141113; --surface:#1e191b; --ink:#f2ecee; --muted:#b0a2a7; --line:#3a3035;
+  --accent:#ff6b81; --accent-fill:#c4122f; --on-accent:#ffffff; --accent-soft:#3a1a21;
   --ok:#5cc792; --ok-soft:#183126; --warn:#f0b04a; --warn-soft:#3a2b12;
-  --phone:#000000; --phone-screen:#1a1517; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#141113; --surface:#1e191b; --ink:#f2ecee; --muted:#a8999e; --line:#352c30;
-  --accent:#ef3b55; --accent-ink:#ffffff; --accent-soft:#3a1a21;
-  --ok:#5cc792; --ok-soft:#183126; --warn:#f0b04a; --warn-soft:#3a2b12;
-  --phone:#000000; --phone-screen:#1a1517; color-scheme:dark}
+  --phone:#000000; --phone-screen:#1a1517; --bar-today:#8a7d82; color-scheme:dark}}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
-.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:48px;align-items:start}
-@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
+button{-webkit-tap-highlight-color:rgba(196,18,47,.15)}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 390px;column-gap:48px;row-gap:26px;
+  grid-template-areas:"intro stage" "details stage";align-items:start}
+.intro{grid-area:intro;min-width:0}
+.details{grid-area:details;display:grid;gap:26px;min-width:0}
+.stage{grid-area:stage;position:sticky;top:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center;min-width:0}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "stage" "details";row-gap:24px}
+  .stage{position:static}
+}
 .concept{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
-  border:1px solid var(--line);display:inline-block;padding:4px 8px;border-radius:3px}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(56px,9vw,92px);line-height:.88;letter-spacing:-.01em;margin:18px 0 10px;text-transform:uppercase;text-wrap:balance}
+  border:1px solid var(--line);display:inline-block;padding:4px 8px;border-radius:3px;margin:0}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(56px,9vw,92px);line-height:.88;letter-spacing:-.01em;margin:18px 0 10px;text-transform:uppercase}
 h1 em{font-style:normal;color:var(--accent)}
-.lede{font-size:18px;max-width:34em;margin:0 0 22px}
+.lede{font-size:18px;max-width:34em;margin:0}
 h2{font-family:var(--f-display);font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.01em;margin:0 0 8px}
-.explain{display:grid;gap:26px;min-width:0}
-.steps{display:grid;gap:0;border-top:2px solid var(--ink)}
-.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:inherit;font:inherit}
-.step:hover .step-t,.step[aria-current="true"] .step-t{color:var(--accent)}
-.step:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.steps{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.steps li{border-bottom:1px solid var(--line)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;width:100%;padding:14px 0;cursor:pointer;background:none;border:0;text-align:left;color:inherit;font:inherit}
+.step:hover .step-t,.step[aria-current="true"] .step-t,.step[aria-current="true"] .step-n{color:var(--accent)}
 .step-n{font-family:var(--f-display);font-weight:800;font-size:34px;line-height:1;color:var(--muted)}
-.step[aria-current="true"] .step-n{color:var(--accent)}
 .step-t{display:block;font-family:var(--f-display);font-weight:700;font-size:20px;text-transform:uppercase;line-height:1.1}
 .step-d{display:block;color:var(--muted);font-size:14px;margin-top:3px;max-width:52ch}
 .evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-@media (max-width:560px){.evidence{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.evidence{grid-template-columns:minmax(0,1fr)}}
 .ev{background:var(--surface);padding:14px}
 .ev b{font-family:var(--f-display);font-size:34px;font-weight:800;display:block;line-height:1;font-variant-numeric:tabular-nums}
-.ev span{font-size:13px;color:var(--muted);display:block;margin-top:6px}
-.ev a{color:var(--muted);font-size:11.5px;font-family:var(--f-mono)}
+.ev p{font-size:13px;color:var(--muted);margin:6px 0 4px}
+.ev a{color:var(--muted);font-size:12px;font-family:var(--f-mono);display:inline-block;padding:4px 0}
 .guard{font-size:14px;color:var(--muted);max-width:60ch;margin:0}
 .guard strong{color:var(--ink)}
 
-/* phone */
-.stage{position:sticky;top:20px;display:grid;gap:12px;justify-items:center}
-@media (max-width:900px){.stage{position:static}}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.tab{font-family:var(--f-mono);font-size:12px;padding:6px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:3px;cursor:pointer}
+/* prototype */
+.tabs{display:grid;grid-template-columns:repeat(4,auto);gap:6px;justify-content:center}
+.tab{font-family:var(--f-mono);font-size:12.5px;min-height:44px;padding:8px 9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:3px;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:460px){.tabs{grid-template-columns:1fr 1fr;width:100%;max-width:420px}}
 .phone{width:100%;max-width:370px;background:var(--phone);border-radius:42px;padding:12px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45)}
-.screen{background:var(--phone-screen);border-radius:32px;height:720px;overflow:auto;position:relative}
-.sbar{display:flex;justify-content:space-between;padding:14px 22px 6px;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.screen{background:var(--phone-screen);border-radius:32px;height:clamp(480px,calc(100vh - 200px),720px);overflow:auto;position:relative}
+@media (max-width:900px){
+  /* no scroll area inside the page on small screens: the screen grows with its content */
+  .phone{max-width:420px;border-radius:30px;padding:8px}
+  .screen{height:auto;min-height:420px;overflow:visible;border-radius:23px}
+}
+.sbar{display:flex;justify-content:space-between;padding:14px 22px 6px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
 .apphead{padding:4px 18px 12px;display:flex;justify-content:space-between;align-items:center}
+@media (min-width:901px){.apphead{position:sticky;top:0;z-index:2;background:var(--phone-screen);padding-top:10px;border-radius:32px 32px 0 0}}
 .wordmark{font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
 .wordmark i{font-style:normal;color:var(--accent)}
-.lang{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.lang button{font-family:var(--f-mono);font-size:11px;padding:3px 7px;background:none;border:0;color:var(--muted);cursor:pointer}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{font-family:var(--f-mono);font-size:12.5px;min-width:44px;min-height:40px;background:none;border:0;color:var(--muted);cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--phone-screen)}
+.lang button:focus-visible{outline-offset:-3px}
 .view{padding:0 16px 24px;display:grid;gap:12px}
+.view:focus{outline:none}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
-.fx{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.fx-t{font-family:var(--f-display);font-weight:700;font-size:24px;text-transform:uppercase;line-height:1}
+.card:focus{outline:none}
+.fx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 8px}
+.fx-t{font-family:var(--f-display);font-weight:700;font-size:24px;text-transform:uppercase;line-height:1;margin:0}
 .mono{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.pill{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:99px;white-space:nowrap}
+.pill{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border-radius:99px;white-space:nowrap}
 .p-warn{background:var(--warn-soft);color:var(--warn)}
 .p-ok{background:var(--ok-soft);color:var(--ok)}
 .p-acc{background:var(--accent-soft);color:var(--accent)}
 .gem{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
-.gem-l{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.gem-l{font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin:0 0 4px}
 .gem p{margin:0;font-size:14.5px}
-.btn{display:block;width:100%;padding:13px;border-radius:10px;border:0;font-family:var(--f-display);font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
-.btn-p{background:var(--accent);color:var(--accent-ink)}
-.btn-s{background:none;color:var(--ink);border:1px solid var(--line)}
-.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.btn[disabled]{opacity:.5;cursor:default}
+.btn{display:block;width:100%;min-height:48px;padding:13px;border-radius:10px;border:0;font-family:var(--f-display);font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.btn-p{background:var(--accent-fill);color:var(--on-accent)}
+.btn-s{background:none;color:var(--ink);border:1px solid var(--muted)}
+.btn:focus-visible{outline-color:var(--ink)}
 .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
 .row:last-child{border-bottom:0}
-.row b{font-variant-numeric:tabular-nums;font-weight:600}
+.row b{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.row b.nw{white-space:nowrap}
 .scanstrip{display:flex;gap:3px;margin-top:8px}
 .scanstrip i{flex:1;height:22px;border-radius:2px;background:var(--line)}
 .scanstrip i.y{background:var(--ink)}
 .scanstrip i.r{background:var(--ok)}
-.legend{display:flex;gap:12px;font-family:var(--f-mono);font-size:10.5px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
-.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:1px;margin-right:4px;vertical-align:0;background:var(--sw)}
+.scanstrip i.n{background:none;border:2px solid var(--accent)}
+.legend{display:flex;gap:6px 12px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:1px;margin-right:4px;background:var(--sw);border:var(--sb,0)}
 .done{text-align:center;padding:18px 14px}
-.done .big{font-family:var(--f-display);font-weight:800;font-size:44px;line-height:1;color:var(--ok);text-transform:uppercase}
+.done .big{font-family:var(--f-display);font-weight:800;font-size:44px;line-height:1;color:var(--ok);text-transform:uppercase;margin:0}
+.done p{margin:8px 0 0}
 .timer{font-family:var(--f-display);font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 /* relay year */
-.yr{background:var(--accent);color:var(--accent-ink);border-radius:16px;padding:18px;display:grid;gap:12px}
-.yr-k{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.yr-h{font-family:var(--f-display);font-weight:800;font-size:38px;line-height:.92;text-transform:uppercase}
-.yr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.yr-grid div{border-top:1px solid rgba(255,255,255,.35);padding-top:6px}
-.yr-grid b{font-family:var(--f-display);font-size:36px;font-weight:800;display:block;line-height:1;font-variant-numeric:tabular-nums}
-.yr-grid span{font-size:12px;opacity:.9}
-.ask{display:flex;flex-wrap:wrap;gap:6px}
-.ask button{font-size:12.5px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--f-body)}
-.ask button:focus-visible{outline:2px solid var(--accent)}
-.answer{font-size:14px;min-height:3em}
+.yr{background:var(--accent-fill);color:var(--on-accent);border-radius:16px;padding:18px;display:grid;gap:12px}
+.yr-k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.yr-h{font-family:var(--f-display);font-weight:800;font-size:38px;line-height:.92;text-transform:uppercase;margin:0}
+.yr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.yr-grid div{border-top:1px solid rgba(255,255,255,.45);padding-top:6px}
+.yr-grid dt{font-family:var(--f-display);font-size:36px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.yr-grid dd{font-size:12.5px;margin:0}
+.ask{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ask button{font-size:13px;min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--muted);background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--f-body);text-align:left}
+.ask button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.answer{font-size:14px;min-height:4.6em;margin:10px 0 0}
 /* club panel */
-.club{display:grid;gap:10px}
-.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;display:flex;margin-top:8px}
 .bar i{display:block;height:100%}
-.note{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);line-height:1.45}
+.note{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);line-height:1.5;margin:0}
+.stage-note{text-align:center;max-width:370px}
+.reset{font-family:var(--f-mono);font-size:12.5px;min-height:44px;padding:8px 14px;background:none;border:1px solid var(--line);border-radius:3px;color:var(--ink);cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.flash{animation:fl .5s ease}@keyframes fl{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}}
 </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <p class="concept">Concept prototype · FC Bayern Fan AI-DEATION entry · not an official club product</p>
+    <h1>Seat <em>Relay</em></h1>
+    <p class="lede">Every Bayern home game turns away more members than it seats, yet season-ticket seats still sit empty when holders can't make it and don't list them. Seat Relay uses Gemini to get those seats to members who lost the ballot, and rewards the holder for passing them on.</p>
+  </header>
 
-<div class="wrap">
-  <section class="explain">
-    <div>
-      <span class="concept">Concept prototype · FC Bayern Fan AI-DEATION entry · not an official club product</span>
-      <h1>Seat <em>Relay</em></h1>
-      <p class="lede">Every Bayern home game turns away more members than it seats, yet season-ticket seats still sit empty when holders cannot make it and never get round to listing them. Seat Relay uses Gemini to get those seats to the members who lost the ballot, and rewards the holder for passing them on.</p>
-    </div>
-
-    <div>
-      <h2>How it works</h2>
-      <div class="steps" role="list">
-        <button class="step" data-go="holder" role="listitem"><span class="step-n">1</span><span><span class="step-t">Predict the empty seat</span><span class="step-d">A model scores each holder's chance of attending a fixture from their own turnstile history and the fixture context (kick-off time, competition, opponent). No one else's data is used.</span></span></button>
-        <button class="step" data-go="holder" role="listitem"><span class="step-n">2</span><span><span class="step-t">Gemini asks, personally</span><span class="step-d">Days before kick-off, likely no-shows get a short message in their own language with one-tap release to the official exchange. Holders who are coming ignore it and nothing happens.</span></span></button>
-        <button class="step" data-go="ballot" role="listitem"><span class="step-n">3</span><span><span class="step-t">The seat goes to a ballot loser</span><span class="step-d">Released seats are offered at face value to members who applied for this match and missed out, with a short window to accept.</span></span></button>
-        <button class="step" data-go="year" role="listitem"><span class="step-n">4</span><span><span class="step-t">Relay credit and Your Relay Year</span><span class="step-d">Holders earn credit toward cup and away allocation or a surprise upgrade into unused business seats. At season end Gemini writes each holder a shareable recap built only from their own data.</span></span></button>
-      </div>
-    </div>
-
-    <div>
-      <h2>Why it should work</h2>
-      <div class="evidence">
-        <div class="ev"><b>90→96%</b><span>Brentford season-ticket seat use after a release deadline and exchange credit, 2024/25.</span><a href="https://www.brentfordfc.com/en/news/club-news-every-seat-counts-mid-season-update-2024-25" target="_blank" rel="noopener">brentfordfc.com</a></div>
-        <div class="ev"><b>13,000+</b><span>Bundesliga holders in a field study: plain reminders failed, only a targeted, valuable incentive cut no-shows.</span><a href="https://essma.eu/news/filling-gaps-how-clubs-can-reduce-no-show-behaviour-their-stadiums/" target="_blank" rel="noopener">essma.eu</a></div>
-        <div class="ev"><b>350,000</b><span>Ticket requests for one 75,000-seat home match against Dortmund, per the CEO in August 2026.</span><a href="https://www.sport1.de/news/fussball/bundesliga/2026/08/absurder-ticket-boom-beim-fc-bayern" target="_blank" rel="noopener">sport1.de</a></div>
-      </div>
-    </div>
-
-    <p class="guard"><strong>Built to be fair and GDPR-safe.</strong> Opt-in only. The model runs on each holder's own scan history and only ever grants credit or upgrades; it never feeds cancellations or sanctions. No seat-neighbour or friend data is shown to anyone. Bayern publishes no no-show rate, so every number in the prototype is an illustrative example.</p>
-    <p class="guard"><strong>The data side.</strong> A no-show model on synthetic season-ticket data, with the targeting simulation and the Gemini prompt, is in the <a href="https://github.com/rienhardtvane/seat-relay" target="_blank" rel="noopener" style="color:var(--accent)">project repository</a>. Independent concept by Rienhardt van Eeden, not affiliated with FC Bayern München or Google.</p>
-  </section>
-
-  <aside class="stage">
+  <section class="stage" aria-label="Clickable prototype">
     <div class="tabs" role="tablist" aria-label="Prototype views">
-      <button class="tab" role="tab" id="t-holder" data-go="holder">Holder</button>
-      <button class="tab" role="tab" id="t-ballot" data-go="ballot">Ballot member</button>
-      <button class="tab" role="tab" id="t-year" data-go="year">Relay Year</button>
-      <button class="tab" role="tab" id="t-club" data-go="club">Club view</button>
+      <button class="tab" role="tab" id="t-holder" data-go="holder" aria-controls="view">Holder</button>
+      <button class="tab" role="tab" id="t-ballot" data-go="ballot" aria-controls="view">Ballot member</button>
+      <button class="tab" role="tab" id="t-year" data-go="year" aria-controls="view">Relay Year</button>
+      <button class="tab" role="tab" id="t-club" data-go="club" aria-controls="view">Club view</button>
     </div>
     <div class="phone">
-      <div class="screen" id="screen">
-        <div class="sbar"><span>18:42</span><span>5G ▮▮▮</span></div>
+      <div class="screen" id="screen" lang="de" role="region" aria-label="Prototype phone screen">
+        <div class="sbar" aria-hidden="true"><span>18:42</span><span>5G ▮▮▮</span></div>
         <div class="apphead">
-          <span class="wordmark">Seat <i>Relay</i></span>
-          <div class="lang" role="group" aria-label="Message language">
-            <button id="l-de" data-lang="de">DE</button><button id="l-en" data-lang="en">EN</button>
+          <span class="wordmark" lang="en">Seat <i>Relay</i></span>
+          <div class="lang" role="group" aria-label="App language">
+            <button type="button" id="l-de" data-lang="de" lang="de"><span aria-hidden="true">DE</span><span class="sr">Deutsch</span></button><button type="button" id="l-en" data-lang="en" lang="en"><span aria-hidden="true">EN</span><span class="sr">English</span></button>
           </div>
         </div>
-        <div id="view" class="view" aria-live="polite"></div>
+        <div id="view" class="view" role="tabpanel" tabindex="-1"></div>
+        <p id="status" class="sr" role="status"></p>
       </div>
     </div>
-    <p class="note" style="text-align:center;max-width:370px">Example data for a fictional holder. Tap through the flow; the language switch shows how Gemini localises each message.</p>
-  </aside>
-</div>
+    <p class="note stage-note">Example data for a fictional holder. Tap through the flow. DE and EN switch the whole app, including each Gemini message.</p>
+    <button type="button" class="reset" id="reset">Reset demo</button>
+    <noscript><p class="note stage-note">The prototype needs JavaScript. The explainer on this page works without it.</p></noscript>
+  </section>
+
+  <div class="details">
+    <section aria-labelledby="h-how">
+      <h2 id="h-how">How it works</h2>
+      <ol class="steps">
+        <li><button type="button" class="step" data-go="holder" aria-controls="view"><span class="step-n" aria-hidden="true">1</span><span><span class="step-t">Predict the empty seat</span><span class="step-d">A model scores each holder's chance of missing a fixture from their own turnstile history and the fixture (kick-off time, competition, opponent). No one else's data and no personal attributes.</span></span></button></li>
+        <li><button type="button" class="step" data-go="holder" aria-controls="view"><span class="step-n" aria-hidden="true">2</span><span><span class="step-t">Gemini asks, personally</span><span class="step-d">Days before kick-off, likely no-shows get a short message in their own language, with the real reason they were asked and one-tap release to the official exchange. Holders who are going tap once and are not asked again.</span></span></button></li>
+        <li><button type="button" class="step" data-go="ballot" aria-controls="view"><span class="step-n" aria-hidden="true">3</span><span><span class="step-t">A member who missed out gets the seat</span><span class="step-d">Released seats are offered at face value to members who applied for this match and lost the ballot, with a short window to accept.</span></span></button></li>
+        <li><button type="button" class="step" data-go="year" aria-controls="view"><span class="step-n" aria-hidden="true">4</span><span><span class="step-t">Relay credit and Your Relay Year</span><span class="step-d">Holders earn credit toward away and cup ballots, or an upgrade into unused business seats. At season end Gemini writes each holder a shareable recap built only from their own data.</span></span></button></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-why">
+      <h2 id="h-why">Why it should work</h2>
+      <div class="evidence">
+        <div class="ev"><b><span aria-hidden="true">90→96%</span><span class="sr">90% to 96%</span></b><p>Brentford season-ticket holder attendance under Every Seat Counts: a listing deadline, exchange credit and yellow cards for unused seats. Seat Relay tests the reward half alone.</p><a href="https://www.brentfordfc.com/en/news/club-news-every-seat-counts-mid-season-update-2024-25" target="_blank" rel="noopener">Source: brentfordfc.com</a></div>
+        <div class="ev"><b>13,000+</b><p>Bundesliga season-ticket holders in a field experiment: plain reminders failed, and only a reminder with a valuable reward cut no-shows. The effect did not carry over, so Seat Relay asks per match.</p><a href="https://essma.eu/news/filling-gaps-how-clubs-can-reduce-no-show-behaviour-their-stadiums/" target="_blank" rel="noopener">Source: essma.eu</a></div>
+        <div class="ev"><b>350,000</b><p>Nearly 350,000 ticket requests for the 75,000-seat home game against Dortmund, per the club's CEO in August 2026.</p><a href="https://www.sport1.de/news/fussball/bundesliga/2026/08/absurder-ticket-boom-beim-fc-bayern" target="_blank" rel="noopener">Source: sport1.de</a></div>
+      </div>
+    </section>
+
+    <p class="guard"><strong>Built to be fair and GDPR-safe.</strong> Opt-in only. The model runs on each holder's own scan history and the fixture, and only ever grants credit or upgrades. It never feeds cancellations, sanctions or attendance minimums. No seat-neighbour or friend data is used or shown. No fan data leaves the EU or trains a model. Bayern publishes no no-show rate, so every number in the prototype is illustrative.</p>
+    <p class="guard"><strong>The data side.</strong> A <a href="https://github.com/rienhardtvane/seat-relay/blob/main/model/seat_relay_model.ipynb">no-show model on synthetic season-ticket data</a>, the targeting simulation and the <a href="https://github.com/rienhardtvane/seat-relay/blob/main/prompts/nudge_prompt.md">Gemini prompt design</a> are in the <a href="https://github.com/rienhardtvane/seat-relay">project repository</a>. Independent concept by Rienhardt van Eeden, not affiliated with FC Bayern München or Google.</p>
+  </div>
+</main>
 
 <script>
 (function(){
-  var S={lang:"de",released:false,credit:4,accepted:false,qa:null};
+  "use strict";
+  var START_SECONDS=29*60+41;
+  var S, sec;
+  function fresh(){S={lang:S?S.lang:"de",holder:"open",ballot:"open",qa:null};sec=START_SECONDS;}
+  fresh();
+
+  // Every string the phone shows, in both languages. The Gemini messages match
+  // the example outputs in prompts/nudge_prompt.md.
   var T={
     de:{
-      nudgeLbl:"Nachricht von Gemini",
-      nudge:"Servus Lukas, Dienstagabend um 21 Uhr gegen Union ist bei dir zuletzt dreimal ausgefallen. Kannst du diesmal? Falls nicht: ein Tipp genügt, und dein Platz geht an ein Mitglied, das bei der Verlosung leer ausging. Du bekommst dafür 1 Relay-Punkt.",
-      rel:"Platz weitergeben", keep:"Ich komme",
-      doneH:"Platz weitergegeben", doneP:"Danke, Lukas. Block 112 geht an ein Mitglied von der Warteliste. +1 Relay-Punkt.",
-      keptP:"Alles klar, bis Dienstag. Wir fragen dich nicht nochmal für dieses Spiel.",
-      offerLbl:"Nachricht von Gemini",
-      offer:"Hallo Aylin, du hattest dich für Bayern gegen Union beworben und bei der Verlosung kein Glück. Gerade ist ein Dauerkarten-Platz frei geworden: Block 112, Reihe 18, zum Normalpreis. Du hast 30 Minuten zum Annehmen.",
-      acc:"Ticket annehmen", pass:"Weiter an die Nächste",
-      accH:"Du bist dabei", accP:"Das Ticket liegt in deiner App. Viel Spaß in der Arena, Aylin.",
-      yrK:"Saison 2026/27 · Dein Relay-Jahr",
-      yrH:"Du hast die Südkurve voller gemacht.",
-      story:"Du warst bei 14 von 17 Heimspielen, sechsmal schon über eine Stunde vor Anpfiff am Drehkreuz. Die drei Spiele, die du nicht geschafft hast, hast du weitergegeben, und drei Mitglieder von der Warteliste standen an deiner Stelle im Block. Dafür gab es im Pokal-Viertelfinale das Upgrade auf die Business Seats.",
+      locale:"de-DE",
+      fx:"Bayern gegen Union", askPill:"Bist du dabei?",
+      fxMeta:"Bundesliga · Di 21:00 · Block 112 · Reihe 18 · Platz 9",
+      gemLbl:"Nachricht von Gemini",
+      nudge:"Servus Lukas, die letzten drei Heimspiele am Dienstag- oder Mittwochabend um 21 Uhr hast du verpasst. Schaffst du es am Dienstag gegen Union? Falls nicht: Bis 24 Stunden vor Anpfiff genügt ein Fingertipp, und dein Platz geht an ein Mitglied, das bei der Verlosung leer ausgegangen ist. Dafür bekommst du einen Relay-Punkt für Auswärts- und Pokalverlosungen.",
+      rel:"Platz weitergeben", keep:"Ich bin dabei",
+      doneH:"Platz weitergegeben",
+      doneP:"Danke, Lukas. Dein Platz in Block 112 geht an ein Mitglied, das bei der Verlosung leer ausgegangen ist. +1 Relay-Punkt.",
+      keptP:"Dann bis Dienstag. Für dieses Spiel fragen wir nicht noch einmal.",
+      whyH:"Warum du gefragt wirst", ownData:"nur deine Daten",
+      rowMid:"Heimspiele Di/Mi 21:00 besucht", rowMidV:"0 der letzten 3",
+      rowSeason:"Heimspiele diese Saison besucht", rowSeasonV:"9 von 9",
+      rowCredit:"Relay-Punkte",
+      lgAtt:"besucht", lgRel:"weitergegeben", lgNow:"dieses Spiel", lgUp:"kommt noch",
+      stripOpen:"Diese Saison: 9 Heimspiele besucht, dieses Spiel offen, 7 kommen noch",
+      stripRel:"Diese Saison: 9 Heimspiele besucht, dieses Spiel weitergegeben, 7 kommen noch",
+      holderNote:"Wer ins Stadion kommt, hat nie einen Nachteil. Der Score entscheidet nur, wer gefragt wird.",
+      offerTitle:"Platz frei", offerPill:"Verlosung: kein Glück",
+      offerMeta:"Bayern gegen Union · Block 112 · Reihe 18 · 62 € Originalpreis",
+      offer:"Hallo Aylin, du hattest Tickets für Bayern gegen Union angefragt und bei der Verlosung kein Glück. Gerade ist ein Jahreskarten-Platz frei geworden: Block 112, Reihe 18, zum Originalpreis. Du hast 30 Minuten, um das Ticket anzunehmen.",
+      timerLbl:"Zeit zum Annehmen", timerName:"Verbleibende Zeit zum Annehmen",
+      acc:"Ticket annehmen", dec:"Nein danke",
+      accH:"Du bist dabei", accP:"Das Ticket liegt in deiner App. Viel Spaß beim Spiel, Aylin.",
+      decP:"Kein Problem. Der Platz geht an das nächste Mitglied auf der Liste.",
+      ruleWho:"Wer zuerst gefragt wird", ruleWhoV:"Wer für dieses Spiel angefragt hat",
+      rulePrice:"Preis", rulePriceV:"Nur zum Originalpreis",
+      ruleNo:"Ohne Antwort", ruleNoV:"Nächstes Mitglied auf der Liste",
+      yrK:"Saison 2026/27 · Dein Relay-Jahr", yrH:"Dank dir war die Südkurve voller.",
+      g1:"Heimspiele in der Arena", g2:"Plätze an Mitglieder weitergegeben", g3:"Tore live gesehen", g4:"Business-Seat-Upgrade",
+      storyLbl:"Von Gemini aus deiner Saison geschrieben",
+      story:"Du warst bei 14 von 17 Heimspielen im Stadion, sechsmal schon mehr als eine Stunde vor Anpfiff. Die drei Spiele, die du nicht geschafft hast, hast du weitergegeben. So saßen drei Mitglieder, die bei der Verlosung leer ausgegangen waren, auf deinem Platz. Dafür gab es im Pokal-Viertelfinale ein Upgrade auf einen Business Seat.",
       askL:"Frag deine Saison",
-      q:[["Bestes Spiel?","Das 4:1 gegen Leverkusen im März. Du warst 72 Minuten vor Anpfiff drin und hast drei der vier Tore live gesehen."],["Wem habe ich Plätze gegeben?","Drei Mitgliedern, die bei der Verlosung leer ausgingen. Wer sie sind, zeigen wir nicht, aber alle drei sind gekommen."],["Wofür sind meine Punkte gut?","Mit 4 Relay-Punkten hast du Vorrang bei der nächsten Auswärtsverlosung oder ein Upgrade, wenn Business Seats frei bleiben."]]
+      q:[["Bestes Spiel?","Das 4:1 gegen Leverkusen im März. Du warst 72 Minuten vor Anpfiff im Stadion und hast alle fünf Tore live gesehen."],
+         ["Wer hat meine Plätze bekommen?","Drei Mitglieder, die bei der Verlosung leer ausgegangen waren. Wer sie sind, zeigen wir nicht. Alle drei waren im Stadion."],
+         ["Wofür sind meine Punkte gut?","Mit deinen 3 Relay-Punkten hast du Vorrang bei der nächsten Auswärts- oder Pokalverlosung. Bleiben Business Seats frei, kannst du die Punkte auch für ein Upgrade einlösen."],
+         ["Wie viel habe ich am Kiosk ausgegeben?","Dazu habe ich keine Daten. Dein Relay-Jahr nutzt nur deine Stadionbesuche und deine weitergegebenen Plätze."]],
+      yearNote:"Entsteht nur aus den eigenen Stadionbesuchen und weitergegebenen Plätzen. Keine Sitznachbarn, kein Verhalten von Freunden.",
+      clubTitle:"Vereinssicht", clubPill:"Beispielzahlen",
+      clubSub:"Erwartete leere Jahreskarten-Plätze pro Spiel, heute und mit Seat Relay",
+      vs:"gegen", days:{Tue:"Di",Wed:"Mi",Sat:"Sa"},
+      sumH:"Vier Spiele zusammen",
+      cPred:"Erwartete leere Plätze", cToday:"Heute weitergegeben, nur Zweitmarkt", cRelay:"Mit Seat Relay weitergegeben",
+      clubNote:"Die Quoten stammen aus der Simulation im Notebook: Heute werden rund 10 % der leeren Plätze von selbst eingestellt, mit Seat Relay rund 21 %. Die Platzzahlen pro Spiel sind für die Demo erfunden. Der FC Bayern veröffentlicht keine No-Show-Zahlen.",
+      sRel:"Platz weitergegeben. Ein Relay-Punkt gutgeschrieben.", sKeep:"Vermerkt: Du bist dabei.",
+      sAcc:"Ticket angenommen.", sDec:"Angebot abgelehnt. Der Platz geht an das nächste Mitglied.",
+      sLang:"Sprache: Deutsch", sReset:"Demo zurückgesetzt."
     },
     en:{
-      nudgeLbl:"Message from Gemini",
-      nudge:"Hi Lukas, Tuesday-night 9pm kick-offs haven't worked for you lately; you missed the last three. Can you make Union? If not, one tap passes your seat to a member who lost the ballot, and you earn 1 relay credit.",
+      locale:"en-GB",
+      fx:"Bayern v Union", askPill:"Can you make it?",
+      fxMeta:"Bundesliga · Tue 21:00 · Block 112 · Row 18 · Seat 9",
+      gemLbl:"Message from Gemini",
+      nudge:"Hi Lukas, you've missed the last three Tuesday or Wednesday 9pm home games. Can you make Union on Tuesday? If not, one tap up to 24 hours before kick-off passes your seat to a member who missed out in the ballot, and earns you one relay credit toward away and cup ballots.",
       rel:"Pass my seat on", keep:"I'm going",
-      doneH:"Seat relayed", doneP:"Thanks, Lukas. Block 112 goes to a member from the waiting list. +1 relay credit.",
-      keptP:"Great, see you Tuesday. We won't ask again for this match.",
-      offerLbl:"Message from Gemini",
+      doneH:"Seat relayed",
+      doneP:"Thanks, Lukas. Your seat in Block 112 goes to a member who missed out in the ballot. +1 relay credit.",
+      keptP:"See you on Tuesday. We won't ask again for this match.",
+      whyH:"Why you got this", ownData:"your data only",
+      rowMid:"Tue/Wed 21:00 home games attended", rowMidV:"0 of last 3",
+      rowSeason:"Home games attended this season", rowSeasonV:"9 of 9",
+      rowCredit:"Relay credit",
+      lgAtt:"attended", lgRel:"relayed", lgNow:"this match", lgUp:"to come",
+      stripOpen:"This season: 9 home games attended, this match open, 7 to come",
+      stripRel:"This season: 9 home games attended, this match relayed, 7 to come",
+      holderNote:"Holders who attend are never penalised. The score only decides who gets asked.",
+      offerTitle:"Seat available", offerPill:"Ballot: missed out",
+      offerMeta:"Bayern v Union · Block 112 · Row 18 · €62 face value",
       offer:"Hi Aylin, you applied for Bayern v Union and missed out in the ballot. A season-ticket seat has just come free: Block 112, Row 18, at face value. You have 30 minutes to accept.",
-      acc:"Accept ticket", pass:"Pass to next member",
-      accH:"You're in", accP:"The ticket is in your app. Enjoy the Arena, Aylin.",
-      yrK:"Season 2026/27 · Your Relay Year",
-      yrH:"You made the Südkurve fuller.",
-      story:"You made 14 of 17 home games, six times through the turnstile more than an hour before kick-off. The three you couldn't make, you passed on, and three members from the waiting list stood in your block instead. That earned you a business-seat upgrade for the cup quarter-final.",
+      timerLbl:"left to accept", timerName:"Time left to accept",
+      acc:"Accept ticket", dec:"No thanks",
+      accH:"You're in", accP:"The ticket is in your app. Enjoy the match, Aylin.",
+      decP:"No problem. The seat goes to the next member in the queue.",
+      ruleWho:"Who is offered first", ruleWhoV:"Members who applied for this match",
+      rulePrice:"Price", rulePriceV:"Face value only",
+      ruleNo:"If no reply", ruleNoV:"Next member in the queue",
+      yrK:"Season 2026/27 · Your Relay Year", yrH:"You helped fill the Südkurve.",
+      g1:"home games in the Arena", g2:"seats relayed to members", g3:"goals seen live", g4:"business-seat upgrade",
+      storyLbl:"Written by Gemini from your season",
+      story:"You made 14 of 17 home games, six of them through the turnstile more than an hour before kick-off. You passed on the three you couldn't make, so three members who had missed out in the ballot sat in your seat instead. That earned you a business-seat upgrade for the cup quarter-final.",
       askL:"Ask your season",
-      q:[["Best match?","The 4-1 against Leverkusen in March. You were in 72 minutes before kick-off and saw three of the four goals live."],["Who got my seats?","Three members who missed out in the ballot. We don't show who they are, but all three turned up."],["What are my credits for?","4 relay credits give you priority in the next away ballot, or an upgrade when business seats go unused."]]
+      q:[["Best match?","The 4-1 against Leverkusen in March. You were in 72 minutes before kick-off and saw all five goals live."],
+         ["Who got my seats?","Three members who had missed out in the ballot. We don't show who they are. All three turned up."],
+         ["What are my credits for?","Your 3 relay credits give you priority in the next away or cup ballot. If business seats go unused, you can also spend them on an upgrade."],
+         ["How much did I spend at the kiosks?","I don't have that. Your Relay Year only uses your own stadium scans and the seats you relayed."]],
+      yearNote:"Built only from this holder's own scans and relays. No seat neighbours, no friends' behaviour.",
+      clubTitle:"Club view", clubPill:"Illustrative",
+      clubSub:"Predicted empty season-ticket seats per fixture, today and with Seat Relay",
+      vs:"v", days:{Tue:"Tue",Wed:"Wed",Sat:"Sat"},
+      sumH:"Four fixtures combined",
+      cPred:"Predicted empty seats", cToday:"Relayed today, exchange only", cRelay:"Relayed with Seat Relay",
+      clubNote:"Rates follow the notebook simulation: about 10% of empty seats are listed unprompted today, about 21% with Seat Relay. Fixture volumes are invented for the demo. Bayern publishes no no-show data.",
+      sRel:"Seat relayed. One relay credit added.", sKeep:"Noted: you are going.",
+      sAcc:"Ticket accepted.", sDec:"Offer declined. The seat goes to the next member.",
+      sLang:"Language: English", sReset:"Demo reset."
     }
   };
-  var view=document.getElementById("view");
-  function scan(){
-    // 17 home games so far this season: y attended, r relayed, u upcoming
-    var s="yyyryyyyruuuuuuuu",o="";
+
+  var view=document.getElementById("view"), screenEl=document.getElementById("screen"), statusEl=document.getElementById("status");
+  function say(msg){statusEl.textContent="";window.setTimeout(function(){statusEl.textContent=msg;},50);}
+  function row(a,b,num){return '<div class="row"><span>'+a+'</span><b'+(num?' class="nw"':'')+'>'+b+'</b></div>';}
+  function gem(label,text){return '<div class="card"><div class="gem"><p class="gem-l">'+label+'</p><p>'+text+'</p></div></div>';}
+  function clockText(){return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");}
+
+  function scan(t){
+    // 17 Bundesliga home games: y attended, n this match, r relayed, u still to come
+    var s="yyyyyyyyy"+(S.holder==="released"?"r":"n")+"uuuuuuu",o="";
     for(var i=0;i<s.length;i++)o+='<i class="'+s[i]+'"></i>';
-    return o;
+    return '<div class="scanstrip" role="img" aria-label="'+(S.holder==="released"?t.stripRel:t.stripOpen)+'">'+o+'</div>'+
+      '<div class="legend" aria-hidden="true"><span style="--sw:var(--ink)">'+t.lgAtt+'</span><span style="--sw:var(--ok)">'+t.lgRel+
+      '</span><span style="--sw:transparent;--sb:2px solid var(--accent)">'+t.lgNow+'</span><span style="--sw:var(--line)">'+t.lgUp+'</span></div>';
   }
   function holder(t){
-    var h='<div class="card"><div class="fx"><span class="fx-t">Bayern v Union</span><span class="pill p-warn">Likely miss</span></div>'+
-      '<div class="mono" style="margin-top:4px">Bundesliga · Tue 21:00 · Block 112 · Row 18 · Seat 9</div></div>';
-    if(!S.released&&S.kept!==true){
-      h+='<div class="card"><div class="gem"><div class="gem-l">'+t.nudgeLbl+'</div><p>'+t.nudge+'</p></div></div>'+
-        '<button class="btn btn-p" id="b-rel">'+t.rel+'</button><button class="btn btn-s" id="b-keep">'+t.keep+'</button>';
-    }else if(S.released){
-      h+='<div class="card done flash"><div class="big">'+t.doneH+'</div><p style="margin:8px 0 0">'+t.doneP+'</p></div>';
+    var h='<div class="card"><div class="fx"><h3 class="fx-t">'+t.fx+'</h3><span class="pill p-warn">'+t.askPill+'</span></div>'+
+      '<div class="mono" style="margin-top:4px">'+t.fxMeta+'</div></div>';
+    if(S.holder==="open"){
+      h+=gem(t.gemLbl,t.nudge)+
+        '<button type="button" class="btn btn-p" id="b-rel">'+t.rel+'</button><button type="button" class="btn btn-s" id="b-keep">'+t.keep+'</button>';
+    }else if(S.holder==="released"){
+      h+='<div class="card done flash" id="result" tabindex="-1"><p class="big">'+t.doneH+'</p><p>'+t.doneP+'</p></div>';
     }else{
-      h+='<div class="card done flash"><p style="margin:0">'+t.keptP+'</p></div>';
+      h+='<div class="card done flash" id="result" tabindex="-1"><p style="margin:0">'+t.keptP+'</p></div>';
     }
-    h+='<div class="card"><div class="fx"><strong>Why you got this</strong><span class="mono">your data only</span></div>'+
-      '<div class="row"><span>Tue/Wed 21:00 home games scanned</span><b>0 of last 3</b></div>'+
-      '<div class="row"><span>Weekend home games scanned</span><b>6 of 6</b></div>'+
-      '<div class="row"><span>Relay credit</span><b>'+S.credit+'</b></div>'+
-      '<div class="scanstrip" aria-label="Season attendance strip">'+scan()+'</div>'+
-      '<div class="legend"><span style="--sw:var(--ink)">attended</span><span style="--sw:var(--ok)">relayed</span><span style="--sw:var(--line)">upcoming</span></div></div>'+
-      '<p class="note">Holders who are coming are never penalised. The score only decides who gets asked.</p>';
+    h+='<div class="card"><div class="fx"><strong>'+t.whyH+'</strong><span class="mono">'+t.ownData+'</span></div>'+
+      row(t.rowMid,t.rowMidV,1)+row(t.rowSeason,t.rowSeasonV,1)+row(t.rowCredit,S.holder==="released"?1:0,1)+scan(t)+'</div>'+
+      '<p class="note">'+t.holderNote+'</p>';
     view.innerHTML=h;
-    var r=document.getElementById("b-rel"),k=document.getElementById("b-keep");
-    if(r)r.onclick=function(){S.released=true;S.credit=5;render();};
-    if(k)k.onclick=function(){S.kept=true;render();};
+    bind("b-rel",function(){S.holder="released";render("result");say(t.sRel);});
+    bind("b-keep",function(){S.holder="kept";render("result");say(t.sKeep);});
   }
   function ballot(t){
-    var h='<div class="card"><div class="fx"><span class="fx-t">Seat available</span><span class="pill p-acc">Ballot: missed</span></div>'+
-      '<div class="mono" style="margin-top:4px">Bayern v Union · Block 112 · Row 18 · €62 face value</div></div>';
-    if(!S.accepted){
-      h+='<div class="card"><div class="gem"><div class="gem-l">'+t.offerLbl+'</div><p>'+t.offer+'</p></div></div>'+
-        '<div class="card" style="text-align:center"><div class="timer" id="clock">29:41</div><div class="mono">left to accept</div></div>'+
-        '<button class="btn btn-p" id="b-acc">'+t.acc+'</button><button class="btn btn-s" id="b-pass">'+t.pass+'</button>';
+    var h='<div class="card"><div class="fx"><h3 class="fx-t">'+t.offerTitle+'</h3><span class="pill p-acc">'+t.offerPill+'</span></div>'+
+      '<div class="mono" style="margin-top:4px">'+t.offerMeta+'</div></div>';
+    if(S.ballot==="open"){
+      h+=gem(t.gemLbl,t.offer)+
+        '<div class="card" style="text-align:center"><div class="timer" id="clock" role="timer" aria-live="off" aria-label="'+t.timerName+'">'+clockText()+'</div><div class="mono">'+t.timerLbl+'</div></div>'+
+        '<button type="button" class="btn btn-p" id="b-acc">'+t.acc+'</button><button type="button" class="btn btn-s" id="b-dec">'+t.dec+'</button>';
+    }else if(S.ballot==="accepted"){
+      h+='<div class="card done flash" id="result" tabindex="-1"><p class="big">'+t.accH+'</p><p>'+t.accP+'</p></div>';
     }else{
-      h+='<div class="card done flash"><div class="big">'+t.accH+'</div><p style="margin:8px 0 0">'+t.accP+'</p></div>';
+      h+='<div class="card done flash" id="result" tabindex="-1"><p style="margin:0">'+t.decP+'</p></div>';
     }
-    h+='<div class="card"><div class="row"><span>Who gets offered first</span><b>Applied for this match</b></div>'+
-      '<div class="row"><span>Price</span><b>Face value only</b></div>'+
-      '<div class="row"><span>If no reply</span><b>Next member in queue</b></div></div>';
+    h+='<div class="card">'+row(t.ruleWho,t.ruleWhoV)+row(t.rulePrice,t.rulePriceV)+row(t.ruleNo,t.ruleNoV)+'</div>';
     view.innerHTML=h;
-    var a=document.getElementById("b-acc"),p=document.getElementById("b-pass");
-    if(a)a.onclick=function(){S.accepted=true;render();};
-    if(p)p.onclick=function(){p.disabled=true;p.textContent=S.lang==="de"?"Weitergegeben":"Passed on";};
+    bind("b-acc",function(){S.ballot="accepted";render("result");say(t.sAcc);});
+    bind("b-dec",function(){S.ballot="declined";render("result");say(t.sDec);});
   }
   function year(t){
-    var h='<div class="yr"><div class="yr-k">'+t.yrK+'</div><div class="yr-h">'+t.yrH+'</div>'+
-      '<div class="yr-grid"><div><b>14</b><span>'+(S.lang==="de"?"Heimspiele vor Ort":"home games in the Arena")+'</span></div>'+
-      '<div><b>3</b><span>'+(S.lang==="de"?"Plätze weitergegeben":"seats relayed to members")+'</span></div>'+
-      '<div><b>31</b><span>'+(S.lang==="de"?"Tore live gesehen":"goals seen live")+'</span></div>'+
-      '<div><b>1</b><span>'+(S.lang==="de"?"Business-Upgrade":"business-seat upgrade")+'</span></div></div></div>'+
-      '<div class="card"><div class="gem"><div class="gem-l">Written by Gemini from your season</div><p>'+t.story+'</p></div></div>'+
-      '<div class="card"><strong>'+t.askL+'</strong><div class="ask" style="margin-top:8px">';
-    t.q.forEach(function(q,i){h+='<button data-q="'+i+'">'+q[0]+'</button>';});
+    var h='<div class="yr"><p class="yr-k">'+t.yrK+'</p><h3 class="yr-h">'+t.yrH+'</h3>'+
+      '<dl class="yr-grid"><div><dt>14</dt><dd>'+t.g1+'</dd></div><div><dt>3</dt><dd>'+t.g2+'</dd></div>'+
+      '<div><dt>31</dt><dd>'+t.g3+'</dd></div><div><dt>1</dt><dd>'+t.g4+'</dd></div></dl></div>'+
+      gem(t.storyLbl,t.story)+
+      '<div class="card"><strong>'+t.askL+'</strong><div class="ask">';
+    t.q.forEach(function(q,i){h+='<button type="button" data-q="'+i+'" aria-pressed="'+(S.qa===i)+'">'+q[0]+'</button>';});
     h+='</div><p class="answer" id="ans">'+(S.qa!=null?t.q[S.qa][1]:'')+'</p></div>'+
-      '<p class="note">Built only from this holder\'s own scans and relays. No seat neighbours, no friends\' behaviour.</p>';
+      '<p class="note">'+t.yearNote+'</p>';
     view.innerHTML=h;
-    view.querySelectorAll("[data-q]").forEach(function(b){b.onclick=function(){S.qa=+b.dataset.q;document.getElementById("ans").textContent=t.q[S.qa][1];};});
+    var chips=view.querySelectorAll("[data-q]");
+    chips.forEach(function(b){b.onclick=function(){
+      S.qa=+b.dataset.q;
+      chips.forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});
+      document.getElementById("ans").textContent=t.q[S.qa][1];
+      say(t.q[S.qa][1]);
+    };});
   }
-  function club(){
-    var fx=[["Union","Tue 21:00",2140,1720,1655],["Freiburg","Sat 15:30",610,450,441],["Dortmund","Sat 18:30",180,150,150],["Mainz","Wed 20:30",1890,1480,1402]];
-    var h='<div class="card"><div class="fx"><span class="fx-t">Club view</span><span class="pill p-ok">Illustrative</span></div>'+
-      '<div class="mono" style="margin-top:4px">Predicted empty season-ticket seats per fixture, before and after Relay</div></div><div class="club">';
-    fx.forEach(function(f){
-      var pct=Math.round(f[4]/f[2]*100);
-      h+='<div class="card"><div class="fx"><strong>v '+f[0]+'</strong><span class="mono">'+f[1]+'</span></div>'+
-        '<div class="row"><span>Predicted no-shows</span><b>'+f[2].toLocaleString("en")+'</b></div>'+
-        '<div class="row"><span>Released after nudge</span><b>'+f[3].toLocaleString("en")+'</b></div>'+
-        '<div class="row"><span>Filled by ballot members</span><b>'+f[4].toLocaleString("en")+' ('+pct+'%)</b></div>'+
-        '<div class="bar" aria-hidden="true"><i style="width:'+pct+'%;background:var(--ok)"></i><i style="width:'+(Math.round(f[3]/f[2]*100)-pct)+'%;background:var(--warn)"></i></div></div>';
-    });
-    h+='</div><p class="note">Midweek late kick-offs drive most predicted no-shows, so that is where nudges go. All figures are made up for the demo; Bayern does not publish no-show data.</p>';
+  function club(t){
+    // opponent, day, kick-off, predicted empty seats, relayed today, relayed with Seat Relay
+    var fx=[["Union","Tue","21:00",2140,215,450],["Freiburg","Sat","15:30",610,60,130],["Dortmund","Sat","18:30",180,20,40],["Mainz","Wed","20:30",1890,190,400]];
+    function n(x){return x.toLocaleString(t.locale);}
+    function pc(a,b){return Math.round(a/b*100);}
+    function block(title,meta,f){
+      return '<div class="card"><div class="fx"><strong>'+title+'</strong><span class="mono">'+meta+'</span></div>'+
+        row(t.cPred,n(f[0]),1)+row(t.cToday,n(f[1])+' ('+pc(f[1],f[0])+'%)',1)+row(t.cRelay,n(f[2])+' ('+pc(f[2],f[0])+'%)',1)+
+        '<div class="bar" aria-hidden="true"><i style="width:'+pc(f[1],f[0])+'%;background:var(--bar-today)"></i><i style="width:'+(pc(f[2],f[0])-pc(f[1],f[0]))+'%;background:var(--ok)"></i></div></div>';
+    }
+    var tot=[0,0,0];
+    fx.forEach(function(f){tot[0]+=f[3];tot[1]+=f[4];tot[2]+=f[5];});
+    var h='<div class="card"><div class="fx"><h3 class="fx-t">'+t.clubTitle+'</h3><span class="pill p-ok">'+t.clubPill+'</span></div>'+
+      '<div class="mono" style="margin-top:4px">'+t.clubSub+'</div></div>'+block(t.sumH,"",tot);
+    fx.forEach(function(f){h+=block(t.vs+" "+f[0],t.days[f[1]]+" "+f[2],f.slice(3));});
+    h+='<p class="note">'+t.clubNote+'</p>';
     view.innerHTML=h;
   }
+
   var views={holder:holder,ballot:ballot,year:year,club:club};
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function bind(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
   function current(){var h=(location.hash||"").slice(1);return views[h]?h:"holder";}
-  function render(){
+  function render(focusId){
     var v=current(),t=T[S.lang];
+    screenEl.lang=S.lang;
     views[v](t);
-    document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",b.dataset.go===v?"true":"false");});
-    document.querySelectorAll(".step").forEach(function(b){b.setAttribute("aria-current",b.dataset.go===v?"true":"false");});
+    view.setAttribute("aria-labelledby","t-"+v);
+    tabs.forEach(function(b){var on=b.dataset.go===v;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;});
+    document.querySelectorAll(".step").forEach(function(b){if(b.dataset.go===v)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");});
     document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===S.lang?"true":"false");});
+    // the screen scrolls on wide layouts only; make it reachable by keyboard when it does
+    if(screenEl.scrollHeight>screenEl.clientHeight+1)screenEl.tabIndex=0;else screenEl.removeAttribute("tabindex");
+    if(focusId){var f=document.getElementById(focusId);if(f)f.focus({preventScroll:true});}
   }
-  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){
-    if(location.hash.slice(1)===b.dataset.go)render();else location.hash=b.dataset.go;
-    document.getElementById("screen").scrollTop=0;
-  });});
-  document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){S.lang=b.dataset.lang;render();};});
-  window.addEventListener("hashchange",render);
-  // countdown
-  var sec=29*60+41;
-  setInterval(function(){if(sec>0)sec--;var c=document.getElementById("clock");if(c){c.textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");}},1000);
+  function go(v){
+    if(current()!==v)location.hash=v;
+    render();
+    screenEl.scrollTop=0;
+  }
+  document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.go);});});
+  // arrow keys move between tabs, as the tab pattern expects
+  document.querySelector(".tabs").addEventListener("keydown",function(e){
+    var i=tabs.indexOf(document.activeElement),n=-1;
+    if(i<0)return;
+    if(e.key==="ArrowRight")n=(i+1)%tabs.length;
+    else if(e.key==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;
+    else if(e.key==="Home")n=0;
+    else if(e.key==="End")n=tabs.length-1;
+    if(n<0)return;
+    e.preventDefault();tabs[n].focus();go(tabs[n].dataset.go);
+  });
+  document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){S.lang=b.dataset.lang;render();say(T[S.lang].sLang);};});
+  document.getElementById("reset").onclick=function(){fresh();render();screenEl.scrollTop=0;say(T[S.lang].sReset);};
+  window.addEventListener("hashchange",function(){render();});
+  // offer countdown: runs only while the offer is open
+  window.setInterval(function(){
+    if(S.ballot!=="open"||sec<=0)return;
+    sec--;
+    var c=document.getElementById("clock");
+    if(c)c.textContent=clockText();
+  },1000);
   render();
 })();
 </script>
