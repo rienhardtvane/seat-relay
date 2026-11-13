@@ -3,22 +3,49 @@
 Everything here is invented. FC Bayern publishes no no-show rate, season-ticket
 count or exchange volume, so the generator encodes plausible behaviour drawn
 from published research on season-ticket no-shows (habit, kick-off slot,
-fixture appeal, travel distance) rather than real club data.
+fixture appeal, travel distance, age, tenure) rather than real club data.
+
+Two kinds of column come out of this module:
+
+* Behaviour drivers that only the generator sees (habit, midweek sensitivity)
+  or that a club would hold but Seat Relay deliberately does not use
+  (age, domicile, tenure). They shape who misses games in the synthetic world.
+* Model features built by ``add_history_features`` from the holder's own
+  turnstile scans. Together with the fixture columns, these are the only
+  inputs the model is allowed to see. See ``MODEL_FEATURES`` below.
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
+MIDWEEK = "Tue/Wed 21:00"
+
+# Effect of each kick-off slot on the log-odds of a no-show (0 = baseline).
 SLOTS = {
     "Sat 15:30": 0.0,
     "Sat 18:30": 0.15,
     "Sun 17:30": 0.25,
     "Fri 20:30": 0.45,
-    "Tue/Wed 21:00": 0.90,
+    MIDWEEK: 0.90,
 }
 COMPETITIONS = {"Bundesliga": 0.0, "Champions League": -0.70, "DFB-Pokal": 0.20}
 DOMICILE = {"Munich": 0.0, "Bavaria": 0.20, "Rest of Germany": 0.55, "Abroad": 0.90}
+
+# The only columns the model may use: the holder's own scan history and the fixture.
+OWN_SCAN_FEATURES = [
+    "attended_last13",
+    "attend_rate_prior",
+    "midweek_attend_rate_prior",
+    "same_slot_missed_streak",
+]
+FIXTURE_FEATURES_NUM = ["opponent_appeal"]
+FIXTURE_FEATURES_CAT = ["slot", "competition"]
+MODEL_FEATURES = OWN_SCAN_FEATURES + FIXTURE_FEATURES_NUM + FIXTURE_FEATURES_CAT
+
+# Personal attributes that drive behaviour in the synthetic world but are kept
+# out of the model on purpose (data minimisation).
+WITHHELD_ATTRIBUTES = ["age", "domicile", "tenure_years"]
 
 
 def make_fixtures(season: int, rng: np.random.Generator, n: int = 22) -> pd.DataFrame:
@@ -29,7 +56,7 @@ def make_fixtures(season: int, rng: np.random.Generator, n: int = 22) -> pd.Data
         if c == "Bundesliga":
             slot.append(rng.choice(list(SLOTS)[:4], p=[0.45, 0.25, 0.20, 0.10]))
         else:
-            slot.append("Tue/Wed 21:00")
+            slot.append(MIDWEEK)
     appeal = rng.uniform(0, 1, size=n)  # 1 = marquee opponent
     return pd.DataFrame(
         {
@@ -59,10 +86,12 @@ def make_holders(n: int, rng: np.random.Generator) -> pd.DataFrame:
     )
 
 
-def simulate_attendance(holders: pd.DataFrame, fixtures: pd.DataFrame, rng) -> pd.DataFrame:
+def simulate_attendance(
+    holders: pd.DataFrame, fixtures: pd.DataFrame, rng: np.random.Generator
+) -> pd.DataFrame:
     """Cross holders with fixtures and draw a no-show outcome per seat."""
     df = holders.merge(fixtures, how="cross")
-    midweek = (df["slot"] == "Tue/Wed 21:00").astype(float)
+    midweek = (df["slot"] == MIDWEEK).astype(float)
     logit = (
         df["habit"]
         + df["slot"].map(SLOTS) * 0.6
@@ -75,6 +104,7 @@ def simulate_attendance(holders: pd.DataFrame, fixtures: pd.DataFrame, rng) -> p
     )
     p = 1 / (1 + np.exp(-logit))
     df["no_show"] = (rng.uniform(size=len(df)) < p).astype(int)
+    # the latent drivers are never observable, so they leave the dataset here
     return df.drop(columns=["habit", "midweek_sensitivity"])
 
 
@@ -89,12 +119,16 @@ def build(n_holders: int = 4000, seed: int = 7) -> pd.DataFrame:
 
 
 def add_history_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Features a club can compute before kick-off from the holder's own scans only."""
+    """Features a club can compute before kick-off from the holder's own scans only.
+
+    Every feature is shifted by one match, so a row never sees its own outcome.
+    Rows must be sorted by holder, season and match number (``build`` does this).
+    """
     df = df.copy()
     g = df.groupby("holder_id", sort=False)
     attended = 1 - df["no_show"]
     # matches attended in the previous 13 home games (the window used in the
-    # Bundesliga field study), shifted so a match never sees its own outcome
+    # Bundesliga field study)
     df["attended_last13"] = g["no_show"].transform(
         lambda s: (1 - s).shift(1).rolling(13, min_periods=1).sum()
     ).fillna(0)
@@ -102,8 +136,7 @@ def add_history_features(df: pd.DataFrame) -> pd.DataFrame:
     df["attend_rate_prior"] = (
         attended.groupby(df["holder_id"]).transform(lambda s: s.shift(1).expanding().mean())
     ).fillna(0.85)
-    is_mid = df["slot"] == "Tue/Wed 21:00"
-    mid_att = attended.where(is_mid)
+    is_mid = df["slot"] == MIDWEEK
     df["midweek_missed_prior"] = (
         df["no_show"].where(is_mid, 0).groupby(df["holder_id"]).transform(lambda s: s.shift(1).cumsum())
     ).fillna(0)
@@ -116,15 +149,11 @@ def add_history_features(df: pd.DataFrame) -> pd.DataFrame:
         df["attend_rate_prior"],
     )
     # consecutive misses of the same slot, used for the plain-language reason
-    df["same_slot_missed_streak"] = 0
     streaks = []
     for _, h in df.groupby("holder_id", sort=False):
-        last = {}
-        out = []
+        last: dict[str, int] = {}
         for slot, ns in zip(h["slot"], h["no_show"]):
-            out.append(last.get(slot, 0))
+            streaks.append(last.get(slot, 0))
             last[slot] = last.get(slot, 0) + 1 if ns else 0
-        streaks.extend(out)
     df["same_slot_missed_streak"] = streaks
-    del mid_att
     return df
