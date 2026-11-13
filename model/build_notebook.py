@@ -422,6 +422,8 @@ for i, c in enumerate(cells):
     c["id"] = f"cell-{i:02d}"  # stable ids, so a rebuild only changes what changed
 nb["cells"] = cells
 nb["metadata"]["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
-NotebookClient(nb, timeout=900, kernel_name="python3", resources={"metadata": {"path": "."}}).execute()
+# record_timing off: no timestamps in the file, so a rebuild only changes what changed
+NotebookClient(nb, timeout=900, kernel_name="python3", record_timing=False,
+               resources={"metadata": {"path": "."}}).execute()
 nbf.write(nb, "seat_relay_model.ipynb")
 print("written")
