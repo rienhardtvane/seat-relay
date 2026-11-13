@@ -1,0 +1,129 @@
+{
+  "_note": "Example payloads with the output expected from each prompt. The outputs are written to the prompt rules as targets. They were not captured from a live Gemini call. check_message.py validates every pair in this file.",
+  "nudge": [
+    {
+      "id": "nudge-de-slot-streak",
+      "payload": {
+        "message_type": "nudge",
+        "holder_first_name": "Lukas",
+        "language": "de",
+        "fixture": {"opponent": "Union Berlin", "competition": "Bundesliga", "kickoff": "Tue 21:00"},
+        "seat": "Block 112, Row 18, Seat 9",
+        "reason": "missed the last 3 Tuesday or Wednesday 21:00 home games",
+        "reward": "1 relay credit toward away and cup ballots",
+        "release_deadline": "24 hours before kick-off"
+      },
+      "expected_output": "Servus Lukas, die letzten drei Heimspiele am Dienstag- oder Mittwochabend um 21 Uhr hast du verpasst. Schaffst du es am Dienstag gegen Union? Falls nicht: Bis 24 Stunden vor Anpfiff genügt ein Fingertipp, und dein Platz geht an ein Mitglied, das bei der Verlosung leer ausgegangen ist. Dafür bekommst du einen Relay-Punkt für Auswärts- und Pokalverlosungen."
+    },
+    {
+      "id": "nudge-en-slot-streak",
+      "payload": {
+        "message_type": "nudge",
+        "holder_first_name": "Lukas",
+        "language": "en",
+        "fixture": {"opponent": "Union Berlin", "competition": "Bundesliga", "kickoff": "Tue 21:00"},
+        "seat": "Block 112, Row 18, Seat 9",
+        "reason": "missed the last 3 Tuesday or Wednesday 21:00 home games",
+        "reward": "1 relay credit toward away and cup ballots",
+        "release_deadline": "24 hours before kick-off"
+      },
+      "expected_output": "Hi Lukas, you've missed the last three Tuesday or Wednesday 9pm home games. Can you make Union on Tuesday? If not, one tap up to 24 hours before kick-off passes your seat to a member who missed out in the ballot, and earns you one relay credit toward away and cup ballots."
+    },
+    {
+      "id": "nudge-en-recent-attendance",
+      "payload": {
+        "message_type": "nudge",
+        "holder_first_name": "Marta",
+        "language": "en",
+        "fixture": {"opponent": "Mainz 05", "competition": "Bundesliga", "kickoff": "Sat 15:30"},
+        "seat": "Block 224, Row 7, Seat 14",
+        "reason": "attended 6 of the last 13 home games",
+        "reward": "a business-seat upgrade at a later home game, if any are unused",
+        "release_deadline": "48 hours before kick-off"
+      },
+      "expected_output": "Hi Marta, you've been to 6 of the last 13 home games. Can you make Mainz on Saturday at 3:30pm? If not, one tap up to 48 hours before kick-off passes your seat to a member who missed out in the ballot. In return you could get a business-seat upgrade at a later home game, if any are unused."
+    }
+  ],
+  "offer": [
+    {
+      "id": "offer-de",
+      "payload": {
+        "message_type": "offer",
+        "member_first_name": "Aylin",
+        "language": "de",
+        "fixture": {"opponent": "Union Berlin", "competition": "Bundesliga", "kickoff": "Tue 21:00"},
+        "seat": "Block 112, Row 18",
+        "price": "face value",
+        "accept_window_minutes": 30
+      },
+      "expected_output": "Hallo Aylin, du hattest Tickets für Bayern gegen Union angefragt und bei der Verlosung kein Glück. Gerade ist ein Jahreskarten-Platz frei geworden: Block 112, Reihe 18, zum Originalpreis. Du hast 30 Minuten, um das Ticket anzunehmen."
+    },
+    {
+      "id": "offer-en",
+      "payload": {
+        "message_type": "offer",
+        "member_first_name": "Aylin",
+        "language": "en",
+        "fixture": {"opponent": "Union Berlin", "competition": "Bundesliga", "kickoff": "Tue 21:00"},
+        "seat": "Block 112, Row 18",
+        "price": "face value",
+        "accept_window_minutes": 30
+      },
+      "expected_output": "Hi Aylin, you applied for Bayern v Union and missed out in the ballot. A season-ticket seat has just come free: Block 112, Row 18, at face value. You have 30 minutes to accept."
+    }
+  ],
+  "recap": [
+    {
+      "id": "recap-de",
+      "payload": {
+        "message_type": "recap",
+        "holder_first_name": "Lukas",
+        "language": "de",
+        "season": "2026/27",
+        "stand": "Südkurve",
+        "home_games": 17,
+        "home_games_attended": 14,
+        "arrivals_over_60_minutes_early": 6,
+        "seats_relayed": 3,
+        "relayed_seats_used": 3,
+        "goals_seen_live": 31,
+        "upgrades": [{"type": "business seat", "match": "DFB-Pokal quarter-final"}],
+        "relay_credits": 3
+      },
+      "expected_output": "Du warst bei 14 von 17 Heimspielen im Stadion, sechsmal schon mehr als eine Stunde vor Anpfiff. Die drei Spiele, die du nicht geschafft hast, hast du weitergegeben. So saßen drei Mitglieder, die bei der Verlosung leer ausgegangen waren, auf deinem Platz. Dafür gab es im Pokal-Viertelfinale ein Upgrade auf einen Business Seat."
+    },
+    {
+      "id": "recap-en",
+      "payload": {
+        "message_type": "recap",
+        "holder_first_name": "Lukas",
+        "language": "en",
+        "season": "2026/27",
+        "stand": "Südkurve",
+        "home_games": 17,
+        "home_games_attended": 14,
+        "arrivals_over_60_minutes_early": 6,
+        "seats_relayed": 3,
+        "relayed_seats_used": 3,
+        "goals_seen_live": 31,
+        "upgrades": [{"type": "business seat", "match": "DFB-Pokal quarter-final"}],
+        "relay_credits": 3
+      },
+      "expected_output": "You made 14 of 17 home games, six of them through the turnstile more than an hour before kick-off. You passed on the three you couldn't make, so three members who had missed out in the ballot sat in your seat instead. That earned you a business-seat upgrade for the cup quarter-final."
+    }
+  ],
+  "rejected": [
+    {
+      "id": "bad-invented-statistic",
+      "why": "contains a number (40) that is not in the payload",
+      "payload_ref": "nudge-en-slot-streak",
+      "output": "Hi Lukas, you've missed the last three Tuesday or Wednesday 9pm home games, like 40 other holders in your block. Can you make Union on Tuesday? If not, one tap up to 24 hours before kick-off passes your seat on, and earns you one relay credit."
+    },
+    {
+      "id": "bad-implied-penalty",
+      "why": "implies the season ticket is at risk",
+      "payload_ref": "nudge-en-slot-streak",
+      "output": "Hi Lukas, you've missed the last three Tuesday or Wednesday 9pm home games. If you keep missing games you could lose your season ticket. One tap up to 24 hours before kick-off passes your seat on and earns you one relay credit."
+    }
+  ]
+}
