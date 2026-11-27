@@ -104,7 +104,7 @@ The [pilot plan](docs/pilot-plan.md) sets out how to answer them.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Clickable prototype: holder nudge, ballot-member offer, Your Relay Year and club view, with a full German and English switch |
+| `index.html` | Clickable prototype: holder nudge, ballot-member offer, Your Relay Year and a club view with Gemini's match-context read and a plain-language reason for each flag, with a full German and English switch |
 | `model/seat_relay_model.ipynb` | No-show model, validation and targeting simulation on synthetic data |
 | `model/synth.py` | Synthetic data generator and pre-kick-off feature engineering |
 | `model/build_notebook.py` | Rebuilds and executes the notebook from source |

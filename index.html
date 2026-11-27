@@ -194,7 +194,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;text-transform:up
     <section aria-labelledby="h-how">
       <h2 id="h-how">How it works</h2>
       <ol class="steps">
-        <li><button type="button" class="step" data-go="holder" aria-controls="view"><span class="step-n" aria-hidden="true">1</span><span><span class="step-t">Predict the empty seat</span><span class="step-d">A model scores each holder's chance of missing a fixture from their own turnstile history and the fixture (kick-off time, competition, opponent). No one else's data and no personal attributes.</span></span></button></li>
+        <li><button type="button" class="step" data-go="holder" aria-controls="view"><span class="step-n" aria-hidden="true">1</span><span><span class="step-t">Predict the empty seat</span><span class="step-d">A model scores each holder's chance of missing a fixture from their own turnstile history and the fixture (kick-off time, competition, opponent), plus match context Gemini reads from news and fan channels, at match level only. Ticketing staff see why each holder was flagged. No one else's data and no personal attributes.</span></span></button></li>
         <li><button type="button" class="step" data-go="holder" aria-controls="view"><span class="step-n" aria-hidden="true">2</span><span><span class="step-t">Gemini asks, personally</span><span class="step-d">Days before kick-off, likely no-shows get a short message in their own language, with the real reason they were asked and one-tap release to the official exchange. Holders who are going tap once and are not asked again.</span></span></button></li>
         <li><button type="button" class="step" data-go="ballot" aria-controls="view"><span class="step-n" aria-hidden="true">3</span><span><span class="step-t">A member who missed out gets the seat</span><span class="step-d">Released seats are offered at face value to members who applied for this match and lost the ballot, with a short window to accept.</span></span></button></li>
         <li><button type="button" class="step" data-go="year" aria-controls="view"><span class="step-n" aria-hidden="true">4</span><span><span class="step-t">Relay credit and Your Relay Year</span><span class="step-d">Holders earn credit toward away and cup ballots, or an upgrade into unused business seats. At season end Gemini writes each holder a shareable recap built only from their own data.</span></span></button></li>
@@ -264,8 +264,18 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;text-transform:up
          ["Wofür sind meine Punkte gut?","Mit deinen 3 Relay-Punkten hast du Vorrang bei der nächsten Auswärts- oder Pokalverlosung. Bleiben Business Seats frei, kannst du die Punkte auch für ein Upgrade einlösen."],
          ["Wie viel habe ich am Kiosk ausgegeben?","Dazu habe ich keine Daten. Dein Relay-Jahr nutzt nur deine Stadionbesuche und deine weitergegebenen Plätze."]],
       yearNote:"Entsteht nur aus den eigenen Stadionbesuchen und weitergegebenen Plätzen. Keine Sitznachbarn, kein Verhalten von Freunden.",
+      ctxH:"Spielkontext", ctxPill:"Von Gemini gelesen", ctxMeta:"gegen Union · Di 21:00",
+      ctxLbl:"Gemini, Zusammenfassung für das Modell",
+      ctx:"Anstoß Dienstag 21:00, erst sechs Tage vorher festgelegt. Am Samstag davor ein Auswärtsspiel in der Champions League. In Fanforen und sozialen Kanälen wenig Gesprächsstoff zu diesem Spiel, dazu ist Regen angesagt. Alles spricht für mehr leere Plätze als an einem normalen Samstag.",
+      ctxR:[["Anstoßzeit","Di 21:00, spät"],["Termin festgelegt","6 Tage vorher"],["Interesse rund ums Spiel","gering"],["Signal an das Modell","mehr leere Plätze erwartet"]],
+      ctxNote:"Nur auf Spielebene. Gemini liest keine Beiträge oder Profile einzelner Fans.",
+      flagH:"Warum markiert", flagPill:"Für das Ticketing", flagMeta:"Inhaber 48213 · Block 112 · gegen Union",
+      flagLbl:"Von Gemini erklärt",
+      flag:"Markiert, weil diese Person die letzten drei Heimspiele am Dienstag- oder Mittwochabend um 21 Uhr verpasst hat und das Spiel gegen Union an einem Dienstag um 21 Uhr angepfiffen wird. Bei allen neun Heimspielen dieser Saison war sie da. Es geht also um die Anstoßzeit, nicht um den Verein. Die einzige Folge ist eine Nachricht mit der Option, den Platz weiterzugeben.",
+      flagR:[["Erwartetes Nichterscheinen","68 %"],["Hauptgrund","Di/Mi 21:00: 0 der letzten 3"],["Genutzte Daten","eigene Scans und Spielplan"],["Folge","Nachricht gesendet, sonst nichts"]],
+      flagNote:"Das Ticketing sieht einen Grund, kein Urteil. Eine Markierung löst nur eine Nachricht aus, nie eine Sanktion.",
       clubTitle:"Vereinssicht", clubPill:"Beispielzahlen",
-      clubSub:"Erwartete leere Jahreskarten-Plätze pro Spiel, heute und mit Seat Relay",
+      clubSub:"Spielkontext, markierte Inhaber und erwartete leere Jahreskarten-Plätze pro Spiel",
       vs:"gegen", days:{Tue:"Di",Wed:"Mi",Sat:"Sa"},
       sumH:"Vier Spiele zusammen",
       cPred:"Erwartete leere Plätze", cToday:"Heute weitergegeben, nur Zweitmarkt", cRelay:"Mit Seat Relay weitergegeben",
@@ -312,8 +322,18 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;text-transform:up
          ["What are my credits for?","Your 3 relay credits give you priority in the next away or cup ballot. If business seats go unused, you can also spend them on an upgrade."],
          ["How much did I spend at the kiosks?","I don't have that. Your Relay Year only uses your own stadium scans and the seats you relayed."]],
       yearNote:"Built only from this holder's own scans and relays. No seat neighbours, no friends' behaviour.",
+      ctxH:"Match context", ctxPill:"Read by Gemini", ctxMeta:"v Union · Tue 21:00",
+      ctxLbl:"Gemini summary for the model",
+      ctx:"Tuesday 21:00 kick-off, only confirmed six days out. A Champions League away trip the Saturday before. Little talk about this game on fan forums and social channels, and rain is forecast. All of it points to more empty seats than a usual Saturday.",
+      ctxR:[["Kick-off slot","Tue 21:00, late"],["Kick-off confirmed","6 days ahead"],["Match-level fan interest","low"],["Signal to the model","more empty seats expected"]],
+      ctxNote:"Match level only. Gemini never reads individual fans' posts or profiles.",
+      flagH:"Why flagged", flagPill:"For ticketing staff", flagMeta:"Holder 48213 · Block 112 · v Union",
+      flagLbl:"Explained by Gemini",
+      flag:"Flagged because this holder missed the last three Tuesday or Wednesday 9pm home games, and Union is a Tuesday 9pm kick-off. They attended all nine home games this season, so this is about the time slot, not the club. The only action is a message offering one-tap release.",
+      flagR:[["Predicted no-show","68%"],["Main driver","Tue/Wed 21:00: 0 of last 3"],["Data used","own scans and fixture"],["Action","nudge sent, nothing else"]],
+      flagNote:"Staff see a reason, not a verdict. A flag can trigger a nudge, never a sanction.",
       clubTitle:"Club view", clubPill:"Illustrative",
-      clubSub:"Predicted empty season-ticket seats per fixture, today and with Seat Relay",
+      clubSub:"Match context, flagged holders and predicted empty season-ticket seats per fixture",
       vs:"v", days:{Tue:"Tue",Wed:"Wed",Sat:"Sat"},
       sumH:"Four fixtures combined",
       cPred:"Predicted empty seats", cToday:"Relayed today, exchange only", cRelay:"Relayed with Seat Relay",
@@ -404,7 +424,16 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;text-transform:up
     var tot=[0,0,0];
     fx.forEach(function(f){tot[0]+=f[3];tot[1]+=f[4];tot[2]+=f[5];});
     var h='<div class="card"><div class="fx"><h3 class="fx-t">'+t.clubTitle+'</h3><span class="pill p-ok">'+t.clubPill+'</span></div>'+
-      '<div class="mono" style="margin-top:4px">'+t.clubSub+'</div></div>'+block(t.sumH,"",tot);
+      '<div class="mono" style="margin-top:4px">'+t.clubSub+'</div></div>';
+    function rows(r){return r.map(function(x){return row(x[0],x[1]);}).join("");}
+    function panel(title,pill,meta,lbl,text,r,note){
+      return '<div class="card"><div class="fx"><strong>'+title+'</strong><span class="pill p-acc">'+pill+'</span></div>'+
+        '<div class="mono" style="margin:4px 0 10px">'+meta+'</div><div class="gem"><p class="gem-l">'+lbl+'</p><p>'+text+'</p></div>'+
+        '<div style="margin-top:8px">'+rows(r)+'</div><p class="note" style="margin-top:8px">'+note+'</p></div>';
+    }
+    h+=panel(t.ctxH,t.ctxPill,t.ctxMeta,t.ctxLbl,t.ctx,t.ctxR,t.ctxNote);
+    h+=panel(t.flagH,t.flagPill,t.flagMeta,t.flagLbl,t.flag,t.flagR,t.flagNote);
+    h+=block(t.sumH,"",tot);
     fx.forEach(function(f){h+=block(t.vs+" "+f[0],t.days[f[1]]+" "+f[2],f.slice(3));});
     h+='<p class="note">'+t.clubNote+'</p>';
     view.innerHTML=h;
