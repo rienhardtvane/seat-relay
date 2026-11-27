@@ -27,7 +27,7 @@ Bayern home games sell out many times over. The club's CEO said in August 2026 t
 
 Season-ticket seats still go empty when holders can't attend and don't list the seat. Today's rules give little reason to list:
 
-- The official exchange gives no reward for listing a seat.
+- The refund is the only reward for listing a seat on the official exchange, and it doesn't prompt anyone.
 - Business seats and hospitality can't be listed at all.
 - Standing-area holders must attend at least 10 of the 17 Bundesliga home games. Forwarding a ticket to someone who gets in counts toward that. Listing the seat on the exchange does not ([FC Bayern season-ticket information](https://fcbayern.com/de/tickets/jahreskarten), 2026/27).
 
